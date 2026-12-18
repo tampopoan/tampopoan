@@ -68,6 +68,17 @@ textarea{min-height:120px}
 button{font:inherit;font-weight:700;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;justify-self:start}
 footer{background:var(--green);color:#fff;padding:32px 0;font-size:14px}
 footer a{color:#fff}
+header.gnav{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.gnav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gnav .logo{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:24px;color:var(--green);text-decoration:none;letter-spacing:.06em;line-height:1.2}
+.gnav .logo small{display:block;font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:11px;color:var(--sub);letter-spacing:.18em}
+.gl{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+.gl a{color:#6f6a60;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.gl a:hover{color:var(--green)}
+.gl a[aria-current="page"]{color:var(--green);font-weight:700;border-bottom-color:var(--yellow)}
+.gl a.gcta{background:var(--green);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;border:0}
+.gtel{display:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:var(--navy);text-decoration:none}
+@media(max-width:900px){.gl{display:none}.gtel{display:inline}}
 </style>
 <script type="application/ld+json">
 {
@@ -96,10 +107,19 @@ footer a{color:#fff}
 </script>
 </head>
 <body>
-<header class="top">
-<div class="wrap">
-<a class="logo" href="https://tampopoan.com/">たんぽぽ庵</a>
-<a class="tel" href="tel:07091803150">070-9180-3150</a>
+<header class="gnav">
+<div class="gnav-in">
+<a class="logo" href="index.html">たんぽぽ庵<small>TANPOPO-AN</small></a>
+<ul class="gl">
+<li><a href="index.html">トップ</a></li>
+<li><a href="housecleaning.html">大掃除</a></li>
+<li><a href="minpaku-cleaning.html">民泊清掃</a></li>
+<li><a href="kaketsuke.html">駆けつけ・ゴミ出し</a></li>
+<li><a href="remote-owner.html">県外オーナー様へ</a></li>
+<li><a href="akiya-kanri.html" aria-current="page">空き家管理</a></li>
+<li><a href="#contact" class="gcta">お問い合わせ</a></li>
+</ul>
+<a class="gtel" href="tel:07091803150">070-9180-3150</a>
 </div>
 </header>
 
