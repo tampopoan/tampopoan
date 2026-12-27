@@ -72,6 +72,34 @@ header{position:sticky;top:0;z-index:50;
 .nav-cta:hover{background:var(--midori-deep)}
 @media(max-width:960px){.nav ul.links{display:none}}
 
+
+/* スマホのメニュー */
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;background:#2D5F3F;color:#fff;font-size:15px;
+  font-weight:700;padding:7px 18px;border-radius:999px;line-height:1.6}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav-list{position:absolute;left:0;right:0;top:64px;background:#fffdf8;
+  border-bottom:1px solid #e3d7bf;box-shadow:0 14px 30px -18px rgba(60,45,20,.45);
+  padding:6px 24px 14px;max-height:calc(100vh - 64px);overflow-y:auto}
+.mnav-list a{display:block;font-size:16px;font-weight:700;color:#3a3733;
+  padding:11px 2px;border-bottom:1px solid #e3d7bf;text-decoration:none}
+.mnav-list a.sub{font-size:15px;font-weight:500;padding-left:20px;color:#6f6a60}
+.mnav-list a[aria-current="page"]{color:#2D5F3F;border-bottom-color:#E8B844}
+.mnav-list a:last-child{border-bottom:0}
+@media(max-width:960px){.mnav{display:block}}
+
+/* ---------- 入口 ---------- */
+.doors{position:relative;z-index:1;padding:26px 0 4px}
+.doors-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.door{display:block;border-radius:20px;padding:24px 26px;box-shadow:var(--shadow);transition:.2s}
+.door:hover{transform:translateY(-3px)}
+.door b{display:block;font-family:var(--serif);font-size:25px;line-height:1.4}
+.door span{display:block;font-size:16px;margin:4px 0 10px;line-height:1.6}
+.door em{font-style:normal;font-size:16px;font-weight:700}
+.door--g{background:var(--midori);color:#fff}
+.door--y{background:var(--tanpopo);color:#3d2f0b}
+@media(max-width:640px){.doors{padding-top:18px}.doors-grid{grid-template-columns:1fr;gap:12px}.door{padding:18px 20px}.door b{font-size:22px}}
+
 /* ---------- 年末大掃除の告知帯 ---------- */
 .promo{position:relative;z-index:1;padding:26px 0 6px}
 .promo-box{background:var(--washi-card);border:2px solid var(--midori);
@@ -472,16 +500,53 @@ footer .meta b{color:#f4ead6;font-weight:500}
     <div class="brand">たんぽぽ庵<small>TANPOPO-AN</small></div>
     <ul class="links">
       <li><a href="index.html" aria-current="page">トップ</a></li>
-      <li><a href="housecleaning.html">大掃除</a></li>
-      <li><a href="mado.html">窓</a></li>
+      <li><a href="unei.html">民泊運営</a></li>
       <li><a href="minpaku-cleaning.html">民泊清掃</a></li>
-      <li><a href="kaketsuke.html">駆けつけ・ゴミ出し</a></li>
-      <li><a href="remote-owner.html">県外オーナー様へ</a></li>
+      <li><a href="housecleaning.html">家の掃除</a></li>
       <li><a href="akiya-kanri.html">空き家管理</a></li>
       <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
     </ul>
+    <details class="mnav">
+      <summary>メニュー</summary>
+      <div class="mnav-list">
+        <a href="index.html" aria-current="page">トップ</a>
+        <a href="unei.html">民泊運営</a>
+        <a href="kaketsuke.html" class="sub">駆けつけ・ゴミ出し</a>
+        <a href="remote-owner.html" class="sub">県外オーナー様へ</a>
+        <a href="minpaku-cleaning.html">民泊清掃</a>
+        <a href="housecleaning.html">大掃除</a>
+        <a href="mado.html">窓掃除</a>
+        <a href="akiya-kanri.html">空き家管理</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="tel:07091803150">☎ 070-9180-3150</a>
+      </div>
+    </details>
   </div>
 </header>
+
+<!-- 入口 -->
+<section class="doors">
+  <div class="wrap doors-grid">
+    <a class="door door--g" href="unei.html"><b>宿をお持ちの方</b><span>民泊の運営・清掃・駆けつけ</span><em>民泊運営を見る →</em></a>
+    <a class="door door--y" href="housecleaning.html"><b>ご自宅のお掃除</b><span>大掃除・浴室・換気扇・窓</span><em>家の掃除を見る →</em></a>
+  </div>
+</section>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">長野・北信地区の宿へ</p>
+      <h1><span class="y">Airbnb</span>の運営から、<br>宿の<span class="hl">お掃除</span>まで。</h1>
+      <p class="lead">ホテルニューオータニで清掃を仕込まれ、オーストラリアで300件以上を手がけた人間が、長野の宿のお手伝いをしています。</p>
+      <p class="lead">「掃除だけ頼みたい」も、「Airbnbのことがわからない」も、どうぞお気軽に。</p>
+    </div>
+    <div class="hero-mascot reveal">
+      <div class="halo"></div>
+      <img src="images/mascot.png" alt="たんぽぽ庵のマスコット、たんぽぽに寄り添うお猿">
+    </div>
+  </div>
+</section>
 
 <!-- 大掃除の告知帯（チラシからお越しの方への受け皿） -->
 <section class="promo" id="promo">
@@ -528,22 +593,6 @@ footer .meta b{color:#f4ead6;font-weight:500}
   </div>
 </section>
 
-<!-- ヒーロー -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="reveal">
-      <p class="eyebrow">長野・北信地区の宿へ</p>
-      <h1>宿の<span class="hl">お掃除</span>から、<br><span class="y">Airbnb</span>の運営まで。</h1>
-      <p class="lead">ホテルニューオータニで清掃を仕込まれ、オーストラリアで300件以上を手がけた人間が、長野の宿のお手伝いをしています。</p>
-      <p class="lead">「掃除だけ頼みたい」も、「Airbnbのことがわからない」も、どうぞお気軽に。</p>
-    </div>
-    <div class="hero-mascot reveal">
-      <div class="halo"></div>
-      <img src="images/mascot.png" alt="たんぽぽ庵のマスコット、たんぽぽに寄り添うお猿">
-    </div>
-  </div>
-</section>
-
 <!-- 二枚看板 -->
 <section class="pillars" id="pillars">
   <div class="wrap">
@@ -552,6 +601,24 @@ footer .meta b{color:#f4ead6;font-weight:500}
       <div class="en">WHAT I CAN DO FOR YOU</div>
     </div>
     <div class="two">
+
+      <!-- Airbnb -->
+      <div class="card card--bnb reveal" id="bnb">
+        <span class="tag">民泊運営</span>
+        <h3>Airbnbのことは、<br>まるごとお任せを。</h3>
+        <p class="sub">ゲスト対応から、リネンと備品の管理まで。</p>
+        <ul>
+          <li>ベッドメイクとリネン交換。洗濯・乾燥・予備の確保まで含めて回します</li>
+          <li>アメニティと消耗品の在庫管理。半分を下回ったら補充します</li>
+          <li>ゲスト対応・予約管理・価格調整の代行</li>
+          <li>日本語・英語に対応。ほかの言語は翻訳を使って対応します</li>
+          <li>毎月の運営レポートで、売上を透明に</li>
+        </ul>
+        <div class="price"><b>お受取額の15%から</b><span>／ Airbnbの手数料が引かれた後の金額です</span></div>
+        <p class="area">お任せいただく範囲に合わせて、ご相談のうえで決めます。清掃と備品の実費は別です</p>
+        <a class="go" href="unei.html">民泊運営のくわしい案内 →</a>
+        <div class="watermark">✦</div>
+      </div>
 
       <!-- 清掃 -->
       <div class="card card--clean reveal" id="clean">
@@ -569,24 +636,6 @@ footer .meta b{color:#f4ead6;font-weight:500}
         <div class="price"><b>1時間 3,000円</b><span>／ 民泊・簡易宿所の清掃（税込）</span></div>
         <p class="area">浴室などの徹底清掃は、箇所ごとの料金で7,000円から　｜　お見積りは無料です</p>
         <a class="go" href="#price">料金を見る →</a>
-        <div class="watermark">✦</div>
-      </div>
-
-      <!-- Airbnb -->
-      <div class="card card--bnb reveal" id="bnb">
-        <span class="tag">Airbnb 運営・作成</span>
-        <h3>Airbnbのことは、<br>まるごとお任せを。</h3>
-        <p class="sub">ゲスト対応から、リネンと備品の管理まで。</p>
-        <ul>
-          <li>ベッドメイクとリネン交換。洗濯・乾燥・予備の確保まで含めて回します</li>
-          <li>アメニティと消耗品の在庫管理。半分を下回ったら補充します</li>
-          <li>ゲスト対応・予約管理・価格調整の代行</li>
-          <li>日本語・英語の両方に対応</li>
-          <li>毎月の運営レポートで、売上を透明に</li>
-        </ul>
-        <div class="price"><b>手数料 20%</b><span>／ 宿泊売上に対して・これ以外はいただきません</span></div>
-        <p class="area">長野市から車で伺える範囲　｜　お見積りは無料です</p>
-        <a class="go" href="#contact">Airbnbについて相談する →</a>
         <div class="watermark">✦</div>
       </div>
 
@@ -837,6 +886,7 @@ footer .meta b{color:#f4ead6;font-weight:500}
         <nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-size:13px;margin-bottom:18px">
       <a href="housecleaning.html" style="color:#e6dcc8">ハウスクリーニング</a>
       <a href="mado.html" style="color:#e6dcc8">窓掃除</a>
+      <a href="unei.html" style="color:#e6dcc8">民泊運営</a>
       <a href="minpaku-cleaning.html" style="color:#e6dcc8">民泊清掃</a>
       <a href="kaketsuke.html" style="color:#e6dcc8">駆けつけ・ゴミ出し</a>
       <a href="remote-owner.html" style="color:#e6dcc8">県外オーナー様へ</a>
@@ -924,5 +974,10 @@ footer .meta b{color:#f4ead6;font-weight:500}
 })();
 </script>
   
+<script>
+document.querySelectorAll('.mnav-list a').forEach(function(a){
+  a.addEventListener('click',function(){a.closest('details').removeAttribute('open');});
+});
+</script>
 </body>
 </html>

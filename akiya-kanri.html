@@ -79,6 +79,22 @@ header.gnav{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.92);ba
 .gl a.gcta{background:var(--green);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;border:0}
 .gtel{display:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:var(--navy);text-decoration:none}
 @media(max-width:960px){.gl{display:none}.gtel{display:inline}}
+@media(max-width:520px){.gtel{display:none}}
+/* スマホのメニュー */
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;background:#2D5F3F;color:#fff;font-size:15px;
+  font-weight:700;padding:7px 18px;border-radius:999px;line-height:1.6}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav-list{position:absolute;left:0;right:0;top:64px;background:#fffdf8;
+  border-bottom:1px solid #e3d7bf;box-shadow:0 14px 30px -18px rgba(60,45,20,.45);
+  padding:6px 24px 14px;max-height:calc(100vh - 64px);overflow-y:auto}
+.mnav-list a{display:block;font-size:16px;font-weight:700;color:#3a3733;
+  padding:11px 2px;border-bottom:1px solid #e3d7bf;text-decoration:none}
+.mnav-list a.sub{font-size:15px;font-weight:500;padding-left:20px;color:#6f6a60}
+.mnav-list a[aria-current="page"]{color:#2D5F3F;border-bottom-color:#E8B844}
+.mnav-list a:last-child{border-bottom:0}
+@media(max-width:960px){.mnav{display:block}}
+details.mnav{background:none;border:0;padding:0;margin:0;border-radius:0}
 </style>
 <script type="application/ld+json">
 {
@@ -111,15 +127,28 @@ header.gnav{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.92);ba
 <div class="gnav-in">
 <a class="logo" href="index.html">たんぽぽ庵<small>TANPOPO-AN</small></a>
 <ul class="gl">
-<li><a href="index.html">トップ</a></li>
-<li><a href="housecleaning.html">大掃除</a></li>
-<li><a href="mado.html">窓</a></li>
-<li><a href="minpaku-cleaning.html">民泊清掃</a></li>
-<li><a href="kaketsuke.html">駆けつけ・ゴミ出し</a></li>
-<li><a href="remote-owner.html">県外オーナー様へ</a></li>
-<li><a href="akiya-kanri.html" aria-current="page">空き家管理</a></li>
-<li><a href="#contact" class="gcta">お問い合わせ</a></li>
-</ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="unei.html">民泊運営</a></li>
+      <li><a href="minpaku-cleaning.html">民泊清掃</a></li>
+      <li><a href="housecleaning.html">家の掃除</a></li>
+      <li><a href="akiya-kanri.html" aria-current="page">空き家管理</a></li>
+      <li><a href="#contact" class="gcta">お問い合わせ</a></li>
+    </ul>
+    <details class="mnav">
+      <summary>メニュー</summary>
+      <div class="mnav-list">
+        <a href="index.html">トップ</a>
+        <a href="unei.html">民泊運営</a>
+        <a href="kaketsuke.html" class="sub">駆けつけ・ゴミ出し</a>
+        <a href="remote-owner.html" class="sub">県外オーナー様へ</a>
+        <a href="minpaku-cleaning.html">民泊清掃</a>
+        <a href="housecleaning.html">大掃除</a>
+        <a href="mado.html">窓掃除</a>
+        <a href="akiya-kanri.html" aria-current="page">空き家管理</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="tel:07091803150">☎ 070-9180-3150</a>
+      </div>
+    </details>
 <a class="gtel" href="tel:07091803150">070-9180-3150</a>
 </div>
 </header>
@@ -287,6 +316,11 @@ document.getElementById('akiya-form').addEventListener('submit', async function 
     status.textContent = '送信できませんでした。お手数ですが、お電話かメールでご連絡ください。';
   }
   btn.disabled = false;
+});
+</script>
+<script>
+document.querySelectorAll('.mnav-list a').forEach(function(a){
+  a.addEventListener('click',function(){a.closest('details').removeAttribute('open');});
 });
 </script>
 </body>

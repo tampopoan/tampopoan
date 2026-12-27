@@ -54,16 +54,38 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.82);
 .nav-cta:hover{background:var(--midori-deep)}
 @media(max-width:960px){.nav ul.links{display:none}}
 
+/* スマホのメニュー */
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;background:#2D5F3F;color:#fff;font-size:15px;
+  font-weight:700;padding:7px 18px;border-radius:999px;line-height:1.6}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav-list{position:absolute;left:0;right:0;top:64px;background:#fffdf8;
+  border-bottom:1px solid #e3d7bf;box-shadow:0 14px 30px -18px rgba(60,45,20,.45);
+  padding:6px 24px 14px;max-height:calc(100vh - 64px);overflow-y:auto}
+.mnav-list a{display:block;font-size:16px;font-weight:700;color:#3a3733;
+  padding:11px 2px;border-bottom:1px solid #e3d7bf;text-decoration:none}
+.mnav-list a.sub{font-size:15px;font-weight:500;padding-left:20px;color:#6f6a60}
+.mnav-list a[aria-current="page"]{color:#2D5F3F;border-bottom-color:#E8B844}
+.mnav-list a:last-child{border-bottom:0}
+@media(max-width:960px){.mnav{display:block}}
+
+/* 家の掃除の切り替え */
+.subtabs{display:flex;gap:10px;margin-top:22px}
+.subtabs a{font-size:16px;font-weight:700;padding:9px 24px;border-radius:999px;
+  border:2px solid var(--midori);color:var(--midori);background:var(--washi-card)}
+.subtabs a[aria-current="page"]{background:var(--midori);color:#fff}
+
 /* パンくず */
 .crumb{position:relative;z-index:1;font-size:12.5px;color:var(--ink-soft);
-  padding:16px 0 0}
+  padding:16px 24px 0}
 .crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .crumb li::after{content:"›";margin-left:8px;color:var(--line)}
 .crumb li:last-child::after{content:""}
 .crumb a:hover{color:var(--midori);text-decoration:underline}
 
 /* ページ見出し */
-.phead{position:relative;z-index:1;padding:34px 0 26px;max-width:44em}
+.phead{position:relative;z-index:1;padding:34px 0 26px}
+.phead .wrap>*{max-width:44em}
 .phead .eyebrow{font-family:var(--maru);color:var(--tanpopo);font-weight:700;
   font-size:13px;letter-spacing:.22em;margin-bottom:14px}
 .phead .eyebrow::before{content:"✺　"}
