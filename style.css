@@ -70,10 +70,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.82);
 @media(max-width:960px){.mnav{display:block}}
 
 /* 家の掃除の切り替え */
-.subtabs{display:flex;gap:10px;margin-top:22px}
+.subtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .subtabs a{font-size:17px;font-weight:700;padding:9px 24px;border-radius:999px;
   border:2px solid var(--midori);color:var(--midori);background:var(--washi-card)}
 .subtabs a[aria-current="page"]{background:var(--midori);color:#fff}
+
+@media(max-width:480px){.subtabs{gap:8px}.subtabs a{padding:9px 14px}}
 
 /* パンくず */
 .crumb{position:relative;z-index:1;font-size:14px;color:var(--ink-soft);
