@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&family=Zen+Old+Mincho:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#2D5F3F;--yellow:#E8B844;--paper:#FAF3E6;--navy:#1F3A5F;--ink:#1F2328;--sub:#555B61;--line:#E3DACA}
+:root{--green:#2D5F3F;--yellow:#E8B844;--paper:#FAF3E6;--navy:#1F3A5F;--ink:#3a3733;--sub:#6f6a60;--line:#e3d7bf;--card:#fffdf8}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:#fff;line-height:1.8;font-size:17px}
+body{margin:0;font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:var(--paper);line-height:1.8;font-size:17px}
 a{color:var(--green)}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
@@ -29,45 +29,45 @@ header.top .tel{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;text-de
 .crumb a{color:var(--sub)}
 .hero{background:var(--paper);padding:48px 0 44px}
 .hero .label{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:var(--green);letter-spacing:.08em;margin:0 0 8px}
-.hero h1{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.4;margin:0 0 16px}
+.hero h1{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.4;margin:0 0 16px;color:var(--green)}
 .hero p{margin:0 0 10px;max-width:640px}
 .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 28px;margin-top:12px}
-.btn.sub{background:#fff;color:var(--green);border:2px solid var(--green);margin-left:8px}
+.btn.sub{background:var(--card);color:var(--green);border:2px solid var(--green);margin-left:8px}
 section{padding:52px 0}
 section.alt{background:var(--paper)}
-h2{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);line-height:1.4;margin:0 0 20px}
+h2{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);line-height:1.4;margin:0 0 20px;color:var(--green)}
 h2 small{display:block;font-family:'Zen Maru Gothic',sans-serif;font-size:16px;color:var(--green);letter-spacing:.08em;margin-bottom:4px}
 .worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0;list-style:none;margin:0}
-.worry li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.worry li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.plan{border:2px solid var(--line);border-radius:16px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:8px}
 .plan.main{border-color:var(--green)}
 .plan .badge{align-self:flex-start;background:var(--yellow);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15px;border-radius:999px;padding:2px 12px}
 .plan h3{margin:0;font-size:20px}
-.plan .price{font-size:30px;font-weight:700;color:var(--green);line-height:1.3}
+.plan .price{font-size:30px;font-weight:700;color:var(--navy);line-height:1.3}
 .plan .price span{font-size:16px;color:var(--sub);font-weight:500}
 .plan ul{margin:4px 0 0;padding-left:1.2em}
-.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
-.tbl th{background:#EEF3F0;width:32%}
+.tbl th{background:#F4EAD6;width:32%}
 .sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .sample img{border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 @media(max-width:760px){.sample{grid-template-columns:1fr}}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 64px;position:relative}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 64px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .steps b{display:block}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
 details p{margin:10px 0 0}
 .note{font-size:16px;color:var(--sub)}
-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
 label{font-weight:700;font-size:17px;display:block;margin-bottom:4px}
 input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #CFC6B5;border-radius:8px;background:#fff}
 textarea{min-height:120px}
 button{font:inherit;font-weight:700;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;justify-self:start}
-footer{background:var(--green);color:#fff;padding:32px 0;font-size:16px}
-footer a{color:#fff}
+footer{background:#234a31;color:#e6dcc8;padding:32px 0;font-size:16px}
+footer a{color:#e6dcc8}
 header.gnav{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .gnav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .gnav .logo{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:24px;color:var(--green);text-decoration:none;letter-spacing:.06em;line-height:1.2}

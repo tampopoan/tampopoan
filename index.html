@@ -67,6 +67,7 @@ header{position:sticky;top:0;z-index:50;
 .nav a[aria-current="page"]{color:var(--midori);font-weight:700;
   border-bottom-color:var(--tanpopo)}
 .nav a.nav-cta[aria-current="page"]{border-bottom-color:transparent}
+.nav a.nav-cta{padding:8px 18px}
 .nav-cta{background:var(--midori);color:#fff!important;padding:8px 18px;
   border-radius:999px;font-weight:700}
 .nav-cta:hover{background:var(--midori-deep)}
@@ -219,6 +220,13 @@ header{position:sticky;top:0;z-index:50;
 .card .watermark{position:absolute;right:-14px;bottom:-24px;font-size:130px;
   opacity:.05;line-height:1}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
+/* 民泊運営と宿専門の清掃：左右の行の高さをそろえる（PC） */
+@media(min-width:761px){@supports(grid-template-rows:subgrid){
+.two--line{row-gap:0}
+.two--line .card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 12;row-gap:0}
+.two--line .card ul{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
+.two--line .card .tag,.two--line .card .go{justify-self:start;align-self:start}
+}}
 
 /* ---------- 料金 ---------- */
 .price-sec{position:relative;z-index:1;padding:44px 0 20px}
@@ -604,7 +612,7 @@ footer .meta b{color:#f4ead6;font-weight:500}
       <div class="jp">できること、二つ</div>
       <div class="en">WHAT I CAN DO FOR YOU</div>
     </div>
-    <div class="two">
+    <div class="two two--line">
 
       <!-- Airbnb -->
       <div class="card card--bnb reveal" id="bnb">
@@ -612,13 +620,15 @@ footer .meta b{color:#f4ead6;font-weight:500}
         <h3>Airbnbのことは、<br>まるごとお任せを。</h3>
         <p class="sub">ゲスト対応から、備品の管理まで。</p>
         <ul>
-          <li>アメニティと消耗品の在庫管理。半分を下回ったら補充します</li>
           <li>ゲスト対応・予約管理・価格調整の代行</li>
+          <li>Airbnbの掲載ページ作り</li>
           <li>日本語・英語に対応。ほかの言語は翻訳を使って対応します</li>
+          <li>アメニティと消耗品の在庫管理。半分を下回ったら補充します</li>
+          <li>必要に応じて、清掃やベッドメイキングも承ります（料金は別です）</li>
           <li>毎月の運営レポートで、売上を透明に</li>
         </ul>
         <div class="price"><b>お受取額の15%から</b><span>／ Airbnbの手数料が引かれた後の金額です</span></div>
-        <p class="area">お任せいただく範囲に合わせて、ご相談のうえで決めます。ゲストが支払う清掃料金は、計算に含みません。清掃と洗濯、備品の実費は別です</p>
+        <p class="area">お任せいただく範囲に合わせて、ご相談のうえで決めます。ゲストが宿泊料と一緒に払う清掃料金には、運営手数料はかかりません。清掃と洗濯、備品の実費は別です</p>
         <a class="go" href="unei.html">民泊運営のくわしい案内 →</a>
         <div class="watermark">✦</div>
       </div>
@@ -631,7 +641,7 @@ footer .meta b{color:#f4ead6;font-weight:500}
         <ul>
           <li>ダスティング・掃除機・床の拭き上げ（髪の毛一本まで）</li>
           <li>バスルーム・トイレ・キッチンの水回り</li>
-          <li>リネン交換・アメニティ補充・ベッドメイク</li>
+          <li>ベッドメイキングとリネン交換、アメニティの補充</li>
           <li>チェックアウト後のターンオーバー清掃</li>
           <li>浴室・レンジフードなどの徹底清掃（1箇所から）</li>
           <li>最大4名で伺えます。仕上がりには、私が責任を持ちます</li>
