@@ -207,6 +207,22 @@
         },
         {
           "@type": "Question",
+          "name": "用意するものはありますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。洗剤と道具はすべて持参します。水道と電源をお借りします。窓の前に家具や荷物がある場合は、動かしておいていただけると助かります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ガラスの白い水あかや、ゴムの黒カビも落ちますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "状態によっては、落としきれないことがあります。写真を拝見して、事前にお伝えします。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "冬でもできますか。",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -248,13 +264,26 @@
 .wt td em{font-style:normal;font-size:16px;margin-left:2px}
 .wt td+td,.wt thead th+th+th{border-left:1px solid var(--line)}
 .wt td:last-child{background:#fdf6e3}
-.sec .wlead{font-size:17px;color:var(--ink);margin-bottom:16px}
-.sec .wex{font-size:17px;color:var(--ink);background:var(--washi-2);border-radius:14px;padding:16px 20px;margin-top:20px;max-width:none}
+.sec .wlead{font-size:18px;color:var(--ink);margin-bottom:16px}
+.sec .wex{font-size:18px;color:var(--ink);background:var(--washi-2);border-radius:14px;padding:16px 20px;margin-top:20px;max-width:none}
 .wrule{list-style:none;margin-top:20px}
-.wrule li{font-size:16px;color:var(--ink);padding:6px 0 6px 24px;position:relative}
+.wrule li{font-size:17px;color:var(--ink);padding:6px 0 6px 24px;position:relative}
 .wrule li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--midori)}
 .wmore a{color:var(--midori);font-weight:700;text-decoration:underline}
-.faq summary,.faq .a{font-size:16px}
+.faq summary,.faq .a{font-size:17px}
+/* 掃除する所・ご依頼の流れ（このページだけ） */
+.wpart{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wpart div{background:var(--washi-card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.sec .wpart h3{margin:0 0 6px;font-size:20px}
+.sec .wpart p{color:var(--ink)}
+.sec .wout{color:var(--ink);margin-top:18px}
+.wflow{list-style:none;counter-reset:w;max-width:46em}
+.wflow li{counter-increment:w;position:relative;padding:0 0 20px 54px;color:var(--ink);font-size:17px}
+.wflow li::before{content:counter(w);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+  background:var(--midori);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1}
+.wflow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
+.wflow b{display:block;font-size:19px}
+@media(max-width:760px){.wpart{grid-template-columns:1fr;gap:12px}}
 @media(max-width:600px){
   .wt th,.wt td{padding:16px 8px}
   .wt thead th{font-size:15px;padding:12px 6px}
@@ -346,9 +375,35 @@
     <ul class="wrule">
       <li>1回のご依頼は、合計5,000円から承ります。</li>
       <li>飯綱高原・戸隠など遠方は、別に交通費をいただきます。</li>
+      <li>駐車場がないお宅では、近くの有料駐車場の代金を別にいただきます。</li>
+      <li>お支払いは、現金でもお振込でも大丈夫です。</li>
       <li>賠償責任保険に加入しています。</li>
     </ul>
-    <p class="wmore" style="margin-top:16px;font-size:16px">浴室や換気扇の掃除は、<a href="housecleaning.html">大掃除のページ</a>をご覧ください。</p>
+    <p class="wmore" style="margin-top:16px;font-size:17px">浴室や換気扇の掃除は、<a href="housecleaning.html">大掃除のページ</a>をご覧ください。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>掃除する所</h2>
+    <div class="wpart">
+      <div><h3>ガラス</h3><p>内側と外側の両面。手あか、砂ぼこり、雨のあとを落とします。</p></div>
+      <div><h3>サッシ・レール</h3><p>みぞにたまった砂やほこりを取り、拭き上げます。</p></div>
+      <div><h3>網戸</h3><p>「網戸つき」の料金の場合です。両面の汚れを落とし、枠も拭きます。</p></div>
+    </div>
+    <p class="wout">雨戸・シャッター・ブラインド・ベランダは、上の料金に入っていません。ご希望の場合はご相談ください。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>ご依頼の流れ</h2>
+    <ol class="wflow">
+      <li><b>お問い合わせ</b>窓の種類と数をお知らせください。写真があると、より正確にお見積もりできます。</li>
+      <li><b>お見積もり</b>無料です。金額をご確認いただいてから、日にちを決めます。</li>
+      <li><b>当日の作業</b>洗剤と道具は持参します。水道と電源をお借りします。</li>
+      <li><b>仕上がりの確認</b>ご納得いただけない所があれば、その場でやり直します。</li>
+    </ol>
   </div>
 </section>
 
@@ -389,6 +444,14 @@
       <details>
         <summary>2階の窓もできますか。</summary>
         <div class="a">内側はできます。外側は、ベランダなどから安全に手が届く窓か、取り外せる窓を承ります。外側に手が届かず、なおかつ外せない窓は、内側だけの半額でお受けします。</div>
+      </details>
+      <details>
+        <summary>用意するものはありますか。</summary>
+        <div class="a">ありません。洗剤と道具はすべて持参します。水道と電源をお借りします。窓の前に家具や荷物がある場合は、動かしておいていただけると助かります。</div>
+      </details>
+      <details>
+        <summary>ガラスの白い水あかや、ゴムの黒カビも落ちますか。</summary>
+        <div class="a">状態によっては、落としきれないことがあります。写真を拝見して、事前にお伝えします。</div>
       </details>
       <details>
         <summary>冬でもできますか。</summary>
